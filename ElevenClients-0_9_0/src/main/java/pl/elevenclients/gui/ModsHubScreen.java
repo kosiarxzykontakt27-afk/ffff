@@ -174,7 +174,7 @@ public class ModsHubScreen extends Screen {
     }
 
     /** Sila smugi 0..1: krotki "motion blur" na poczatku kazdego przejscia (jak w oryginale). */
-    private float blur() {
+    private float motionBlur() {
         return smearT < 0.26f ? (float) Math.sin(Math.PI * smearT / 0.26f) : 0f;
     }
 
@@ -308,7 +308,7 @@ public class ModsHubScreen extends Screen {
     private void drawTitle(DrawContext c, float pp, float a) {
         String name = "ElevenClients";
         float y = Draw.lerp(-104f, -196f, pp);
-        float bl = blur();
+        float bl = motionBlur();
         for (int gi = -1; gi <= 1; gi++) {
             if (gi != 0 && bl < 0.05f) continue;
             float ga = gi == 0 ? 1f - 0.35f * bl : 0.30f * bl;
@@ -362,7 +362,7 @@ public class ModsHubScreen extends Screen {
             push[i] = acc + ex / 2f - totalExtra / 2f;
             acc += ex;
         }
-        float bl = blur();
+        float bl = motionBlur();
         int x1 = -CW / 2, y1 = -CH / 2, x2 = x1 + CW, y2 = y1 + CH;
 
         // male karty: obracaja sie wokol panelu i wsuwaja pod niego, gdy sa blisko srodka
