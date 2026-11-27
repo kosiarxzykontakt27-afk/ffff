@@ -116,7 +116,7 @@ public final class MoreModules2 {
         }
         @Override public void onTick() {
             var p = mc.player;
-            if (p == null || !p.isFallFlying() || !mc.options.sprintKey.isPressed()) return;
+            if (p == null || !p.isGliding() || !mc.options.sprintKey.isPressed()) return;
             Vec3d v = p.getVelocity();
             Vec3d look = p.getRotationVector();
             p.setVelocity(v.x + look.x * val(0), v.y + look.y * val(0), v.z + look.z * val(0));
